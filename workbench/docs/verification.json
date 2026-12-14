@@ -1,0 +1,50 @@
+{
+  "source": "Drupal 11 demo_umami export with simulated path prefix and three injected changes",
+  "sha256": "e1cc799b61663d0fefb7cd524d7d31256219dba7cef9d240aabfea951d33e1cd",
+  "text_pages": 38,
+  "languages": [
+    "en",
+    "es"
+  ],
+  "baseline": {
+    "Source pages": 38,
+    "Needs review": 0,
+    "Direct redirects": 38,
+    "Links inspected": 0
+  },
+  "changed": {
+    "Source pages": 38,
+    "Needs review": 3,
+    "Direct redirects": 35,
+    "Links inspected": 0
+  },
+  "detected": [
+    "Language changed",
+    "Missing title",
+    "Missing destination"
+  ],
+  "static_checks": [
+    {
+      "path": "/apply-renew-passport",
+      "http": 200,
+      "axe": [
+        "region"
+      ]
+    },
+    {
+      "path": "/student-finance",
+      "http": 200,
+      "axe": [
+        "region"
+      ]
+    },
+    {
+      "path": "/contact-hmrc",
+      "http": 200,
+      "axe": [
+        "region"
+      ]
+    }
+  ],
+  "note": "Static HTML snapshots from GOV.UK with scripts, network and styles disabled. Do not interpret findings as live-site failures."
+}

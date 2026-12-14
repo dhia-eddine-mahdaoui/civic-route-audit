@@ -1,0 +1,54 @@
+{
+  "titles_only": {
+    "scope": "Three hand-written English paraphrases with distractors. Not a production benchmark.",
+    "expected": [
+      "/bin",
+      "/road",
+      "/clinic"
+    ],
+    "results": {
+      "lexical": {
+        "top_choices": [
+          "/dates",
+          "/report",
+          "/family"
+        ],
+        "correct": 0
+      },
+      "hybrid": {
+        "top_choices": [
+          "/dates",
+          "/road",
+          "/family"
+        ],
+        "correct": 1
+      }
+    }
+  },
+  "with_page_content": {
+    "scope": "Three hand-written English paraphrases with distractors. Not a production benchmark.",
+    "expected": [
+      "/bin",
+      "/road",
+      "/clinic"
+    ],
+    "results": {
+      "lexical": {
+        "top_choices": [
+          "/bin",
+          "/report",
+          "/family"
+        ],
+        "correct": 1
+      },
+      "hybrid": {
+        "top_choices": [
+          "/bin",
+          "/road",
+          "/clinic"
+        ],
+        "correct": 3
+      }
+    }
+  }
+}

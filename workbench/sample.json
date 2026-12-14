@@ -1,0 +1,100 @@
+{
+  "before": [
+    {
+      "path": "/bins",
+      "title": "Waste collection",
+      "body": "Check your household bin collection dates and recycling",
+      "langcode": "en"
+    },
+    {
+      "path": "/council-tax",
+      "title": "Council tax",
+      "body": "Check your instalments and apply for a discount",
+      "langcode": "en"
+    },
+    {
+      "path": "/cy/bws",
+      "title": "Bws",
+      "body": "Tocynnau bws",
+      "langcode": "cy"
+    },
+    {
+      "path": "/housing",
+      "title": "Housing applications",
+      "body": "Register for council housing",
+      "langcode": "en"
+    },
+    {
+      "path": "/library",
+      "title": "Libraries",
+      "body": "Opening hours and book renewals",
+      "langcode": "en"
+    },
+    {
+      "path": "/contact",
+      "title": "Contact",
+      "body": "Phone email and address",
+      "langcode": "en"
+    }
+  ],
+  "after": [
+    {
+      "path": "/waste/collections",
+      "title": "Waste collection",
+      "body": "Check your household bin collection dates and recycling"
+    },
+    {
+      "path": "/tax",
+      "title": "Council tax",
+      "body": "Check your instalments and apply for a discount"
+    },
+    {
+      "path": "/bus",
+      "title": "Bus passes"
+    },
+    {
+      "path": "/homes/apply",
+      "title": "Housing applications",
+      "body": "Register for council housing"
+    },
+    {
+      "path": "/library",
+      "title": "Libraries",
+      "body": "Opening hours and book renewals <a href=\"/old-renewals\">Renew</a>",
+      "axe": [
+        "link-name"
+      ]
+    },
+    {
+      "path": "/contact",
+      "title": "Contact",
+      "body": "Phone email and address"
+    }
+  ],
+  "redirects": [
+    [
+      "/bins",
+      "/waste"
+    ],
+    [
+      "/waste",
+      "/waste/collections"
+    ],
+    [
+      "/council-tax",
+      "/tax"
+    ],
+    [
+      "/cy/bws",
+      "/bus"
+    ],
+    [
+      "/housing",
+      "/homes"
+    ],
+    [
+      "/homes",
+      "/housing"
+    ]
+  ]
+}

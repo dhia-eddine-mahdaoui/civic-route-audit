@@ -1,0 +1,68 @@
+{
+  "build": "staging-78",
+  "journeys": [
+    {
+      "service": "Waste collection",
+      "entry": "/old/0",
+      "trail": [
+        "/old/0",
+        "/home"
+      ],
+      "expected": "/service/0",
+      "status": 200,
+      "form": false,
+      "field": "postcode",
+      "submit": "send",
+      "focus": [],
+      "language": "en",
+      "expectedLanguage": "en",
+      "confirmation": "",
+      "expectedConfirmation": "Request received",
+      "errorFocus": ""
+    },
+    {
+      "service": "Parking permits",
+      "entry": "/old/1",
+      "trail": [
+        "/old/1",
+        "/service/1"
+      ],
+      "expected": "/service/1",
+      "status": 200,
+      "form": true,
+      "field": "postcode",
+      "submit": "send",
+      "focus": [
+        "postcode",
+        "send"
+      ],
+      "language": "en",
+      "expectedLanguage": "en",
+      "confirmation": "Request received",
+      "expectedConfirmation": "Request received",
+      "errorFocus": ""
+    },
+    {
+      "service": "Library access",
+      "entry": "/old/2",
+      "trail": [
+        "/old/2",
+        "/service/2"
+      ],
+      "expected": "/service/2",
+      "status": 200,
+      "form": true,
+      "field": "postcode",
+      "submit": "send",
+      "focus": [
+        "postcode",
+        "send"
+      ],
+      "language": "en",
+      "expectedLanguage": "en",
+      "confirmation": "Request received",
+      "expectedConfirmation": "Request received",
+      "errorFocus": "error-summary"
+    }
+  ]
+}

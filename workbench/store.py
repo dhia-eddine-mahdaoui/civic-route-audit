@@ -192,7 +192,13 @@ def work():
     try:
         out = ROOT / k / token
         out.mkdir()
-        result = process(source, out)
+        if "journeys" in source:
+            from journeys import run
+
+            result = run(source["journeys"], out)
+            result["mode"] = "journeys"
+        else:
+            result = process(source, out)
         ids = [str(x["id"]) for x in result["rows"]]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate row identifiers")
@@ -225,6 +231,12 @@ def decide(k, who, revision, action, item="", note=""):
             rows = {str(x["id"]): x for x in json.loads(r["result"])["rows"]}
             state = "review"
             if action == "approve":
+                if json.loads(r["result"]).get("mode") == "journeys" and any(
+                    x["issue"] for x in rows.values()
+                ):
+                    raise ValueError(
+                        "Provide fresh passing evidence and both manual checks before release"
+                    )
                 reviewed = {
                     x[0]
                     for x in db.execute(

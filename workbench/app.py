@@ -126,7 +126,13 @@ def home():
 
 @api.get("/api/jobs")
 def jobs(role=Depends(user)):
-    return {"jobs": store.listing(), "role": role, "name": NAME, "sample": SAMPLE}
+    return {
+        "jobs": store.listing(),
+        "role": role,
+        "name": NAME,
+        "sample": SAMPLE,
+        "journeys": json.loads((BASE / "journeys.json").read_text()),
+    }
 
 
 @api.post("/api/jobs", status_code=202)
@@ -247,6 +253,14 @@ def export(key: str):
     )
 
 
+import journeys
+
+
+@api.post("/api/journeys", status_code=202)
+def submit_analysis(data: dict, role=Depends(reviewer)):
+    return {"id": store.submit({"journeys": data}, role)}
+
+
 api.mount("/static", StaticFiles(directory=BASE / "web"))
 
 
@@ -291,6 +305,13 @@ def mcp():
         return comparison(current, previous)
 
     server.tool()(inspect_data)
+
+    @server.tool()
+    def journeys_example() -> dict:
+        """Get the analysis input for this workspace."""
+        return json.loads((BASE / "journeys.json").read_text())
+
+    server.tool(name="check_journeys")(journeys.analyse)
     server.run()
 
 

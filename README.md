@@ -8,6 +8,12 @@ An editor can compare two site inventories, trace the redirects that connect the
 
 [Mobile view](workbench/docs/mobile.png) · [Integration results](workbench/docs/verification.json) · [Example input](workbench/sample.json) · [Workflow tests](workbench/test_flow.py)
 
+## Verify a service after migration
+
+Choose **Service checks** and import [recorded evidence](workbench/journeys.json) from staging. Use a unique deployment fingerprint for build. Each journey includes an expected destination, form controls, keyboard order, error focus identifier (expectedErrorFocus defaults to error-summary), language and confirmation. Record keyboard and screen reader results on the relevant build. Approval remains blocked until the evidence passes. This is a release checklist, not a WCAG certification.
+
+To exercise a disposable local fixture, run python -m playwright install chromium and python capture.py var/evidence from workbench. Load the resulting capture.json, or send it to POST /api/journeys. The check_journeys MCP tool reads evidence without visiting any website.
+
 ## Start locally
 
 Use Python 3.12 on Linux. The API and worker share a local SQLite database. Use a fresh, private workspace for each installation.
